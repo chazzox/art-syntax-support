@@ -1,34 +1,48 @@
 {
-  "name": "art-syntax-support",
-  "displayName": "ART syntax support",
-  "author": {
-    "name": "chazzox",
-    "email": "caylott@outlook.com",
-    "url": "https://chazzox.uk"
-  },
-  "description": "A extension that adds support for the DSL ART",
-  "version": "0.0.1",
-  "engines": {
-    "vscode": "^1.110.0"
-  },
-  "categories": [
-    "Programming Languages"
-  ],
-  "contributes": {
-    "languages": [{
-      "id": "art",
-      "aliases": ["Ambiguity Retained Translation (ART)", "art"],
-      "extensions": ["art"],
-      "configuration": "./language-configuration.json",
-      "icon": {
-        "light": "./art_icon.png",
-        "dark": "./art_icon.png"
-      }
-    }],
-    "grammars": [{
-      "language": "art",
-      "scopeName": "source.art",
-      "path": "./syntaxes/art.tmLanguage.json"
-    }]
-  }
+    "name": "art-syntax-support",
+    "displayName": "ART syntax support",
+    "publisher": "chazzox",
+    "author": {
+        "name": "chazzox",
+        "email": "caylott@outlook.com",
+        "url": "https://chazzox.uk"
+    },
+    "repository": {
+        "type": "github",
+        "url": "https://github.com/chazzox/art-syntax-support"
+    },
+    "description": "A extension that adds support for the DSL ART",
+    "version": "0.0.1",
+    "engines": {
+        "vscode": "^1.110.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "contributes": {
+        "languages": [
+            {
+                "id": "art",
+                "aliases": [
+                    "Ambiguity Retained Translation (ART)",
+                    "art"
+                ],
+                "extensions": [
+                    "art"
+                ],
+                "configuration": "./language-configuration.json",
+                "icon": {
+                    "light": "./art_icon.png",
+                    "dark": "./art_icon.png"
+                }
+            }
+        ],
+        "grammars": [
+            {
+                "language": "art",
+                "scopeName": "source.art",
+                "path": "./syntaxes/art.tmLanguage.json"
+            }
+        ]
+    }
 }
