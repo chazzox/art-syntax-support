@@ -1,6 +1,7 @@
 # ART Syntax Support
 
-This is a basic plugin that aims to support the various features of Adrian Johnston's [ART toolkit](https://github.com/AJohnstone2007/ART/)
+Syntax highlighting for [ART](https://github.com/AJohnstone2007/ART/) (Ambiguity Retained Translation), a parser toolkit by Adrian Johnston.
 
-it was generated with claude so there are likely mistakes :) feel free to make an issue if ya find one!
+Covers comments, directives, strings, keywords, operators, CFG rules, reduction rules, gift annotations, builtins, and embedded Java.
 
+Very quickly spat out — bugs are likely. [Open an issue](https://github.com/chazzox/art-syntax-support/issues) if you find one.

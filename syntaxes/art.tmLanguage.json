@@ -1,137 +1,179 @@
 {
-  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-  "name": "ART",
-  "scopeName": "source.art",
-  "fileTypes": ["art"],
-  "patterns": [
-    { "include": "#comments" },
-    { "include": "#directives" },
-    { "include": "#strings" },
-    { "include": "#builtins" },
-    { "include": "#gift-annotations" },
-    { "include": "#cfg-rules" },
-    { "include": "#reduction-rules" },
-    { "include": "#keywords" },
-    { "include": "#operators" },
-    { "include": "#variables" },
-    { "include": "#literals" }
-  ],
-  "repository": {
-    "comments": {
-      "patterns": [
+    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+    "name": "ART",
+    "scopeName": "source.art",
+    "fileTypes": [
+        "art"
+    ],
+    "patterns": [
         {
-          "name": "comment.block.art",
-          "begin": "\\(\\*",
-          "end": "\\*\\)"
+            "include": "#comments"
         },
         {
-          "name": "comment.line.art",
-          "match": "//.*$"
+            "include": "#directives"
+        },
+        {
+            "include": "#strings"
+        },
+        {
+            "include": "#builtins"
+        },
+        {
+            "include": "#gift-annotations"
+        },
+        {
+            "include": "#cfg-rules"
+        },
+        {
+            "include": "#reduction-rules"
+        },
+        {
+            "include": "#keywords"
+        },
+        {
+            "include": "#operators"
+        },
+        {
+            "include": "#variables"
+        },
+        {
+            "include": "#literals"
+        },
+        {
+            "include": "#embeddedJava"
         }
-      ]
-    },
-    "directives": {
-      "name": "keyword.control.directive.art",
-      "match": "!\\w+"
-    },
-    "reduction-rules": {
-      "patterns": [
-        {
-          "name": "keyword.operator.rule-separator.art",
-          "match": "---"
+    ],
+    "repository": {
+        "comments": {
+            "patterns": [
+                {
+                    "name": "comment.block.art",
+                    "begin": "\\(\\*",
+                    "end": "\\*\\)"
+                },
+                {
+                    "name": "comment.line.art",
+                    "match": "//.*$"
+                }
+            ]
         },
-        {
-          "name": "keyword.operator.transition.art",
-          "match": "->"
+        "directives": {
+            "name": "keyword.control.directive.art",
+            "match": "!\\w+"
         },
-        {
-          "name": "keyword.operator.type-check.art",
-          "match": "\\|>"
+        "reduction-rules": {
+            "patterns": [
+                {
+                    "name": "keyword.operator.rule-separator.art",
+                    "match": "---"
+                },
+                {
+                    "name": "keyword.operator.transition.art",
+                    "match": "->"
+                },
+                {
+                    "name": "keyword.operator.type-check.art",
+                    "match": "\\|>"
+                },
+                {
+                    "comment": "rule label: must come AFTER --- and -> so the leading - is not consumed early",
+                    "name": "entity.name.function.rule-label.art",
+                    "match": "-[a-zA-Z][a-zA-Z0-9]*"
+                }
+            ]
         },
-        {
-          "comment": "rule label: must come AFTER --- and -> so the leading - is not consumed early",
-          "name": "entity.name.function.rule-label.art",
-          "match": "-[a-zA-Z][a-zA-Z0-9]*"
+        "cfg-rules": {
+            "patterns": [
+                {
+                    "name": "keyword.operator.produces.art",
+                    "match": "::="
+                },
+                {
+                    "name": "keyword.operator.alternative.art",
+                    "match": "(?<![=:])\\|(?![>])"
+                }
+            ]
+        },
+        "gift-annotations": {
+            "name": "storage.modifier.gift.art",
+            "match": "\\^\\^|\\^"
+        },
+        "strings": {
+            "patterns": [
+                {
+                    "comment": "straight single-quoted string (ASCII apostrophe x27)",
+                    "name": "string.quoted.single.art",
+                    "match": "'[^']*'"
+                },
+                {
+                    "name": "string.quoted.double.art",
+                    "begin": "\"",
+                    "end": "\""
+                }
+            ]
+        },
+        "builtins": {
+            "patterns": [
+                {
+                    "name": "support.type.builtin.art",
+                    "match": "__(int32|int64|real64|real32|bool|string|char|list|map|set|array|intAP|realAP|add|sub|mul|div|mod|exp|eq|ne|gt|lt|ge|le|and|or|not|xor|plugin|card)\\b"
+                },
+                {
+                    "name": "support.variable.lexical.art",
+                    "match": "&(ID|INTEGER|REAL|STRING_SQ|STRING_DQ|SIMPLE_WHITESPACE|COMMENT_LINE_C)\\b"
+                }
+            ]
+        },
+        "keywords": {
+            "name": "keyword.other.art",
+            "match": "\\b(true|false|done|bottom|put|get|assign|deref|configure)\\b"
+        },
+        "operators": {
+            "patterns": [
+                {
+                    "name": "keyword.operator.art",
+                    "match": "::=|\\^\\^|\\^"
+                },
+                {
+                    "name": "punctuation.separator.art",
+                    "match": "[,;()]"
+                }
+            ]
+        },
+        "variables": {
+            "name": "variable.other.art",
+            "match": "_[a-zA-Z][a-zA-Z0-9]*"
+        },
+        "literals": {
+            "patterns": [
+                {
+                    "name": "constant.numeric.real.art",
+                    "match": "\\b[0-9]+\\.[0-9]+\\b"
+                },
+                {
+                    "name": "constant.numeric.integer.art",
+                    "match": "\\b[0-9]+\\b"
+                },
+                {
+                    "name": "constant.language.boolean.art",
+                    "match": "\\b(true|false)\\b"
+                }
+            ]
+        },
+        "embeddedJava": {
+            "patterns": [
+                {
+                    "name": "meta.embedded.java.art",
+                    "begin": "!!",
+                    "end": "!!",
+                    "contentName": "source.java",
+                    "patterns": [
+                        {
+                            "include": "source.java"
+                        }
+                    ]
+                }
+            ]
         }
-      ]
-    },
-    "cfg-rules": {
-      "patterns": [
-        {
-          "name": "keyword.operator.produces.art",
-          "match": "::="
-        },
-        {
-          "name": "keyword.operator.alternative.art",
-          "match": "(?<![=:])\\|(?![>])"
-        }
-      ]
-    },
-    "gift-annotations": {
-      "name": "storage.modifier.gift.art",
-      "match": "\\^\\^|\\^"
-    },
-    "strings": {
-      "patterns": [
-        {
-          "comment": "straight single-quoted string (ASCII apostrophe x27)",
-          "name": "string.quoted.single.art",
-          "match": "'[^']*'"
-        },
-        {
-          "name": "string.quoted.double.art",
-          "begin": "\"",
-          "end": "\""
-        }
-      ]
-    },
-    "builtins": {
-      "patterns": [
-        {
-          "name": "support.type.builtin.art",
-          "match": "__(int32|int64|real64|real32|bool|string|char|list|map|set|array|intAP|realAP|add|sub|mul|div|mod|exp|eq|ne|gt|lt|ge|le|and|or|not|xor|plugin|card)\\b"
-        },
-        {
-          "name": "support.variable.lexical.art",
-          "match": "&(ID|INTEGER|REAL|STRING_SQ|STRING_DQ|SIMPLE_WHITESPACE|COMMENT_LINE_C)\\b"
-        }
-      ]
-    },
-    "keywords": {
-      "name": "keyword.other.art",
-      "match": "\\b(if|else|while|do|then|true|false|done|bottom|put|get|assign|deref|configure)\\b"
-    },
-    "operators": {
-      "patterns": [
-        {
-          "name": "keyword.operator.art",
-          "match": "::=|\\^\\^|\\^"
-        },
-        {
-          "name": "punctuation.separator.art",
-          "match": "[,;()]"
-        }
-      ]
-    },
-    "variables": {
-      "name": "variable.other.art",
-      "match": "_[a-zA-Z][a-zA-Z0-9]*"
-    },
-    "literals": {
-      "patterns": [
-        {
-          "name": "constant.numeric.real.art",
-          "match": "\\b[0-9]+\\.[0-9]+\\b"
-        },
-        {
-          "name": "constant.numeric.integer.art",
-          "match": "\\b[0-9]+\\b"
-        },
-        {
-          "name": "constant.language.boolean.art",
-          "match": "\\b(true|false)\\b"
-        }
-      ]
     }
-  }
 }

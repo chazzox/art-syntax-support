@@ -11,8 +11,8 @@
         "type": "github",
         "url": "https://github.com/chazzox/art-syntax-support"
     },
-    "description": "A extension that adds support for the DSL ART",
-    "version": "0.0.1",
+    "description": "A extension that adds support for the ART parser toolkit",
+    "version": "0.0.2",
     "engines": {
         "vscode": "^1.110.0"
     },
@@ -25,7 +25,10 @@
                 "id": "art",
                 "aliases": [
                     "Ambiguity Retained Translation (ART)",
-                    "art"
+                    "art",
+                    "rhul",
+                    "ART",
+                    "cs3480"
                 ],
                 "extensions": [
                     "art"
